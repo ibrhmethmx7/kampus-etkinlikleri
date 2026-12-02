@@ -1,6 +1,6 @@
 # Kampüs Etkinlikleri
 
-Fakültedeki seminer, atölye, söyleşi ve yarışmaları listeleyen React + TypeScript uygulaması. Sprint 7 ile yanına Express REST API eklendi (`backend/`), Sprint 8 ile veriler MongoDB'ye taşındı.
+Fakültedeki seminer, atölye, söyleşi ve yarışmaları listeleyen React + TypeScript uygulaması. Sprint 7 ile yanına Express REST API eklendi (`backend/`), Sprint 8 ile veriler MongoDB'ye taşındı, Sprint 10 ile kayıt, giriş ve JWT eklendi.
 
 **Canlı adres:** https://ibrahimethemkaravelioglu-frontend.vercel.app
 
