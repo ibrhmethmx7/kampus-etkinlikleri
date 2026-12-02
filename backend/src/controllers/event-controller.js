@@ -4,6 +4,11 @@ import { Event } from "../models/event-model.js";
 const notFound = (res) =>
   res.status(404).json({ error: { message: "Event not found" } });
 
+// owner bir ObjectId, req.user.id bir metin: karşılaştırmadan önce ikisi de metin olmalı
+const isOwner = (event, userId) => event.owner.toString() === String(userId);
+const forbidden = (res) =>
+  res.status(403).json({ error: { message: "You can only change your own events" } });
+
 // GET /events  (?category=Atölye ile filtrelenebilir)
 export async function getEvents(req, res, next) {
   try {
@@ -37,7 +42,8 @@ export async function getEventById(req, res, next) {
 // POST /events
 export async function createEvent(req, res, next) {
   try {
-    const event = await Event.create(req.body ?? {});
+    // owner en sonda: body'ye yazılan sahte owner'ı token'daki id ezer
+    const event = await Event.create({ ...(req.body ?? {}), owner: req.user.id });
     res.status(201).json(event);
   } catch (err) {
     // zorunlu alan, enum, minlength gibi kurallar schema'da; ihlal edilirse 400
@@ -49,7 +55,7 @@ export async function createEvent(req, res, next) {
 }
 
 // bu alanlar istemciden gelse bile değiştirilmez
-const lockedFields = ["_id", "createdAt", "updatedAt", "__v"];
+const lockedFields = ["_id", "owner", "createdAt", "updatedAt", "__v"];
 
 function pickEditable(body) {
   const data = { ...(body ?? {}) };
@@ -67,6 +73,10 @@ export async function updateEvent(req, res, next) {
     const event = await Event.findById(req.params.id);
     if (!event) {
       return notFound(res);
+    }
+    // önce var mı (404), sonra kimin (403)
+    if (!isOwner(event, req.user.id)) {
+      return forbidden(res);
     }
 
     // set + save: schema kuralları (required, enum, minlength...) güncellemede de çalışsın
@@ -91,6 +101,9 @@ export async function deleteEvent(req, res, next) {
     const event = await Event.findById(req.params.id);
     if (!event) {
       return notFound(res);
+    }
+    if (!isOwner(event, req.user.id)) {
+      return forbidden(res);
     }
 
     await event.deleteOne();
