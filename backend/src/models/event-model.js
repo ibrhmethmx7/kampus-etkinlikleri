@@ -24,7 +24,6 @@ const eventSchema = new mongoose.Schema(
     date: {
       type: String,
       required: [true, "date zorunlu"],
-      match: [/^\d{4}-\d{2}-\d{2}$/, "date YYYY-AA-GG biçiminde olmalı"],
     },
     time: { type: String, trim: true, default: "" },
     location: { type: String, trim: true, default: "" },

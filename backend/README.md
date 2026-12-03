@@ -50,7 +50,7 @@ Atlas kullanırken adres `mongodb+srv://...mongodb.net/kampus` biçimindedir. Ge
 | --- | --- |
 | `title` | zorunlu, trim, 3–100 karakter |
 | `category` | zorunlu, sadece `Seminer`, `Atölye`, `Söyleşi`, `Yarışma` |
-| `date` | zorunlu, `YYYY-AA-GG` biçiminde |
+| `date` | zorunlu, metin (örn. `2026-12-20`) |
 | `capacity` | sayı, 0'dan küçük olamaz, varsayılan 0 |
 | `time`, `location` | trim, varsayılan boş |
 | `description` | trim, en fazla 500 karakter |
